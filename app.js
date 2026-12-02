@@ -40,8 +40,8 @@ function render() {
 
     if (timers.length > 1) {
         buttons.innerHTML += `
-            <button class="material-button" onclick="startAll()">Start all</button>
-            <button class="material-button" onclick="pauseAll()">Pause all</button>
+            <button class="material-button start-button" onclick="startAll()">Start all</button>
+            <button class="material-button pause-button" onclick="pauseAll()">Pause all</button>
             <button class="material-button" onclick="resetAll()">Reset all</button>
             <button class="material-button danger" onclick="deleteAll()">Delete all</button>
         `;
@@ -71,7 +71,7 @@ function render() {
       <small>${timer.notes.length}/150</small>
       <div class="timer-actions">
         <button
-          class="timer-toggle ${timer.running ? "running" : ""}"
+          class="timer-toggle ${timer.running ? "pause-button" : "start-button"}"
           onclick="toggleTimer(${timer.id})"
         >
           <span class="timer-toggle-icon">${timer.running ? "⏸" : "▶"}</span>
