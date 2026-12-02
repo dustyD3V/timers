@@ -74,7 +74,7 @@ function render() {
           class="timer-toggle ${timer.running ? "pause-button" : "start-button"}"
           onclick="toggleTimer(${timer.id})"
         >
-          <span class="timer-toggle-icon">${timer.running ? "⏸" : "▶"}</span>
+          <span class="timer-toggle-icon" aria-hidden="true">${timer.running ? "" : "▶"}</span>
           <span>${timer.running ? "Pause" : "Start"}</span>
         </button>
         <button class="material-button" onclick="editTime(${timer.id})">Edit time</button>
