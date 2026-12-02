@@ -137,6 +137,34 @@ body {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
+.timer-heading {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.timer-heading h3 {
+    overflow-wrap: anywhere;
+}
+
+.edit-name {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #6750a4;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.edit-name:hover,
+.edit-name:focus-visible {
+    background: #e8def8;
+}
+
 .timer-time {
     margin: 8px 0 20px;
 

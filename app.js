@@ -52,11 +52,16 @@ function render() {
         div.className = "timer-card";
         const nameHTML = timer.editing
             ? `<input
+                id="timer-name-${timer.id}"
+                aria-label="Timer name"
                 onkeydown="handleNameKey(event, ${timer.id})"
                 onblur="saveName(${timer.id}, this.value)"
-                autofocus
             />`
-            : `<h3 onclick="editTimer(${timer.id})"></h3>`;
+            : `<div class="timer-heading">
+                <h3 onclick="editTimer(${timer.id})"></h3>
+                <button type="button" class="edit-name" title="Edit timer name"
+                    aria-label="Edit timer name" onclick="editTimer(${timer.id})">✎</button>
+            </div>`;
 
         div.innerHTML = `
       ${nameHTML}
@@ -71,7 +76,6 @@ function render() {
         <span class="timer-toggle-icon">${timer.running ? "⏸" : "▶"}</span>
         <span>${timer.running ? "Pause" : "Start"}</span>
       </button>
-      <button class="material-button" onclick="editTimer(${timer.id})">Rename</button>
       <button class="material-button" onclick="editTime(${timer.id})">Edit time</button>
       <button class="material-button" onclick="resetTimer(${timer.id})">Reset</button>
       <button class="material-button danger" onclick="deleteTimer(${timer.id})">Delete</button>
@@ -137,6 +141,9 @@ function editTimer(id) {
     timer.editing = true;
 
     render();
+    const input = document.getElementById(`timer-name-${id}`);
+    input.focus();
+    input.setSelectionRange(input.value.length, input.value.length);
 }
 
 function editTime(id) {
