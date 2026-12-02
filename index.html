@@ -18,6 +18,17 @@
 
 <div id="app"></div>
 
+<dialog id="time-editor" aria-labelledby="time-editor-title">
+    <form method="dialog" onsubmit="saveEditedTime(this)">
+        <h2 id="time-editor-title">Edit time</h2>
+        <label for="elapsed-time">Elapsed time (HH:MM:SS)</label>
+        <input id="elapsed-time" name="duration" required pattern="[0-9]{1,9}:[0-5][0-9]:[0-5][0-9]"
+               title="Enter hours, minutes and seconds, for example 01:30:00" autofocus>
+        <button class="material-button" type="submit">Save</button>
+        <button class="material-button" type="button" onclick="this.closest('dialog').close()">Cancel</button>
+    </form>
+</dialog>
+
 <script src="app.js"></script>
 
 </body>

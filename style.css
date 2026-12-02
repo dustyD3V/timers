@@ -197,3 +197,31 @@ body {
         justify-content: flex-start;
     }
 }
+
+#time-editor {
+    border: 0;
+    border-radius: 20px;
+    padding: 24px;
+    color: #1d1b20;
+}
+
+#time-editor::backdrop {
+    background: rgb(29 27 32 / 40%);
+}
+
+#time-editor h2 {
+    margin: 0 0 16px;
+    overflow-wrap: anywhere;
+}
+
+#elapsed-time {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 6px 0 18px;
+    padding: 10px 12px;
+    border: 1px solid #79747e;
+    border-radius: 8px;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+}

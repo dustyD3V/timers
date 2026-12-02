@@ -42,13 +42,12 @@ function render() {
         const div = document.createElement("div");
         div.className = "timer-card";
         const nameHTML = timer.editing
-            ? `<input 
-                value="${timer.name}" 
+            ? `<input
                 onkeydown="handleNameKey(event, ${timer.id})"
                 onblur="saveName(${timer.id}, this.value)"
                 autofocus
-        />`
-            : `<h3 onclick="editTimer(${timer.id})">${timer.name}</h3>`;
+            />`
+            : `<h3 onclick="editTimer(${timer.id})"></h3>`;
 
         div.innerHTML = `
       ${nameHTML}
@@ -63,12 +62,20 @@ function render() {
         <span class="timer-toggle-icon">${timer.running ? "⏸" : "▶"}</span>
         <span>${timer.running ? "Pause" : "Start"}</span>
       </button>
-      <button class="material-button" onclick="editTimer(${timer.id})">Edit</button>
+      <button class="material-button" onclick="editTimer(${timer.id})">Rename</button>
+      <button class="material-button" onclick="editTime(${timer.id})">Edit time</button>
       <button class="material-button" onclick="resetTimer(${timer.id})">Reset</button>
       <button class="material-button danger" onclick="deleteTimer(${timer.id})">Delete</button>
     `;
 
         app.appendChild(div);
+        if (timer.editing) {
+            div.querySelector("input").value = timer.name;
+        } else {
+            div.querySelector("h3").textContent = timer.name;
+        }
+
+        div.querySelector("textarea").value = timer.notes;
     });
 }
 
@@ -121,6 +128,33 @@ function editTimer(id) {
     timer.editing = true;
 
     render();
+}
+
+function editTime(id) {
+    const timer = timers.find(t => t.id === id);
+    const dialog = document.getElementById("time-editor");
+    const input = dialog.querySelector("input");
+    const seconds = timer.running ? Math.floor((Date.now() - timer.startTime) / 1000) : timer.time;
+
+    dialog.dataset.timerId = id;
+    dialog.querySelector("h2").textContent = "Edit time · " + timer.name;
+    input.value = formatTime(seconds);
+    dialog.showModal();
+    input.select();
+}
+
+function saveEditedTime(form) {
+    const id = Number(form.closest("dialog").dataset.timerId);
+    const timer = timers.find(t => t.id === id);
+    const [hours, minutes, seconds] = form.elements.duration.value.split(":").map(Number);
+    const elapsed = hours * 3600 + minutes * 60 + seconds;
+
+    timer.time = elapsed;
+    if (timer.running) {
+        timer.startTime = Date.now() - elapsed * 1000;
+    }
+    saveTimers();
+    document.getElementById(`timer-${id}`).textContent = formatTime(elapsed);
 }
 
 function toggleTimer(id) {
