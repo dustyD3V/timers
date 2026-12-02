@@ -69,16 +69,18 @@ function render() {
       
       <textarea maxlength="150" placeholder="comments..." oninput="updateNotes(${timer.id}, this.value)">${timer.notes}</textarea>
       <small>${timer.notes.length}/150</small>
-      <button
-        class="timer-toggle ${timer.running ? "running" : ""}"
-        onclick="toggleTimer(${timer.id})"
-      >
-        <span class="timer-toggle-icon">${timer.running ? "⏸" : "▶"}</span>
-        <span>${timer.running ? "Pause" : "Start"}</span>
-      </button>
-      <button class="material-button" onclick="editTime(${timer.id})">Edit time</button>
-      <button class="material-button" onclick="resetTimer(${timer.id})">Reset</button>
-      <button class="material-button danger" onclick="deleteTimer(${timer.id})">Delete</button>
+      <div class="timer-actions">
+        <button
+          class="timer-toggle ${timer.running ? "running" : ""}"
+          onclick="toggleTimer(${timer.id})"
+        >
+          <span class="timer-toggle-icon">${timer.running ? "⏸" : "▶"}</span>
+          <span>${timer.running ? "Pause" : "Start"}</span>
+        </button>
+        <button class="material-button" onclick="editTime(${timer.id})">Edit time</button>
+        <button class="material-button" onclick="resetTimer(${timer.id})">Reset</button>
+        <button class="material-button danger" onclick="deleteTimer(${timer.id})">Delete</button>
+      </div>
     `;
 
         app.appendChild(div);

@@ -221,21 +221,6 @@ body {
     font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 700px) {
-    .app-header {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    #total-time {
-        text-align: left;
-    }
-
-    #buttons {
-        justify-content: flex-start;
-    }
-}
-
 #time-editor {
     border: 0;
     border-radius: 20px;
@@ -262,4 +247,96 @@ body {
     border-radius: 8px;
     font: inherit;
     font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 700px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    .app-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+        margin-bottom: 16px;
+    }
+
+    #buttons,
+    .timer-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    #buttons > :first-child {
+        grid-column: 1 / -1;
+        background: #6750a4;
+        color: white;
+    }
+
+    #total-time {
+        padding: 12px 16px;
+        border-radius: 12px;
+        background: #e8def8;
+        color: #4f378b;
+        text-align: left;
+    }
+
+    #total-time strong {
+        margin-left: 6px;
+    }
+
+    .timer-card {
+        padding: 16px;
+    }
+
+    .timer-heading h3 {
+        margin: 0;
+    }
+
+    .timer-time {
+        margin: 4px 0 16px;
+        font-size: clamp(24px, 8vw, 36px);
+        font-variant-numeric: tabular-nums;
+        overflow-wrap: anywhere;
+    }
+
+    .material-button,
+    .timer-toggle,
+    .edit-name {
+        min-height: 44px;
+    }
+
+    .edit-name {
+        width: 44px;
+    }
+
+    .timer-toggle {
+        min-width: 0;
+        justify-content: center;
+    }
+
+    .timer-card input,
+    .timer-card textarea {
+        box-sizing: border-box;
+        width: 100%;
+        font-size: 16px;
+    }
+
+    .timer-card input {
+        min-height: 44px;
+        padding: 8px 12px;
+        border: 1px solid #79747e;
+        border-radius: 8px;
+    }
+
+    .timer-card textarea {
+        min-height: 80px;
+    }
+
+    #time-editor {
+        box-sizing: border-box;
+        width: min(360px, calc(100% - 24px));
+        padding: 20px;
+    }
 }
