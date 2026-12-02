@@ -1,31 +1,40 @@
 let timers = JSON.parse(localStorage.getItem("timers")) || [];
 let intervals = {}
-render()
 timers.forEach(timer => {
     if (timer.running) {
-        intervals[timer.id] = setInterval(() => {
-            const now = Date.now();
-            timer.time = Math.floor((now - timer.startTime) / 1000);
-
-            saveTimers();
-
-            const timeElement = document.getElementById(`timer-${timer.id}`);
-
-            if (timeElement) {
-                timeElement.textContent = formatTime(timer.time);
-            }
-        }, 1000);
+        timer.time = Math.floor((Date.now() - timer.startTime) / 1000);
+        scheduleTicks(timer);
     }
 });
+render();
 let nextId = timers.length > 0 ? Math.max(...timers.map(t => t.id)) + 1 : 0;
 
 function saveTimers() {
     localStorage.setItem("timers", JSON.stringify(timers));
 }
 
+function scheduleTicks(timer) {
+    intervals[timer.id] = setInterval(() => {
+        timer.time = Math.floor((Date.now() - timer.startTime) / 1000);
+        saveTimers();
+        document.getElementById(`timer-${timer.id}`).textContent = formatTime(timer.time);
+        updateTotalTime();
+    }, 1000);
+}
+
+function updateTotalTime() {
+    const total = document.getElementById("total-time");
+    total.hidden = timers.length < 2;
+    if (!total.hidden) {
+        const seconds = timers.reduce((sum, timer) => sum + timer.time, 0);
+        total.querySelector("strong").textContent = formatTime(seconds);
+    }
+}
+
 function render() {
     const app = document.getElementById("app");
     const buttons = document.getElementById("buttons");
+    updateTotalTime();
     app.innerHTML = "";
     buttons.innerHTML = "<button class=\"material-button\" onclick=\"addTimer()\">New timer</button>";
 
@@ -155,6 +164,7 @@ function saveEditedTime(form) {
     }
     saveTimers();
     document.getElementById(`timer-${id}`).textContent = formatTime(elapsed);
+    updateTotalTime();
 }
 
 function toggleTimer(id) {
@@ -183,19 +193,7 @@ function startTimer(id) {
     timer.running = true;
     timer.startTime = Date.now() - timer.time * 1000;
     saveTimers();
-    intervals[id] = setInterval(() => {
-        const now = Date.now();
-        timer.time = Math.floor((now - timer.startTime) / 1000);
-
-        saveTimers();
-
-        const timeElement = document.getElementById(`timer-${timer.id}`);
-
-        if (timeElement) {
-            timeElement.textContent = formatTime(timer.time);
-        }
-    }, 1000);
-
+    scheduleTicks(timer);
     render()
 }
 
