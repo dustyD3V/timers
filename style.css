@@ -1,3 +1,8 @@
+:root {
+    color-scheme: light dark;
+    --surface: light-dark(white, #211e26);
+}
+
 textarea {
     box-sizing: border-box;
 
@@ -6,11 +11,11 @@ textarea {
 
     padding: 12px 14px;
 
-    border: 1px solid #cac4d0;
+    border: 1px solid light-dark(#cac4d0, #665f70);
     border-radius: 12px;
 
-    background: #fffbfe;
-    color: #1d1b20;
+    background: light-dark(#fffbfe, #26232b);
+    color: light-dark(#1d1b20, #ebe6ef);
 
     font-family: inherit;
     font-size: 14px;
@@ -20,8 +25,8 @@ textarea {
 }
 
 textarea:focus {
-    border-color: #6750a4;
-    box-shadow: 0 0 0 2px #eaddff;
+    border-color: light-dark(#6750a4, #cfbcff);
+    box-shadow: 0 0 0 2px light-dark(#eaddff, #514265);
 }
 
 .timer-toggle {
@@ -69,8 +74,8 @@ textarea:focus {
     border: none;
     border-radius: 999px;
 
-    background: #e8def8;
-    color: #4f378b;
+    background: light-dark(#e8def8, #433650);
+    color: light-dark(#4f378b, #e3d3ff);
 
     font-size: 14px;
     font-weight: 500;
@@ -83,7 +88,7 @@ textarea:focus {
 }
 
 .material-button:hover {
-    background: #d0bcff;
+    background: light-dark(#d0bcff, #564466);
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
 }
 
@@ -92,38 +97,38 @@ textarea:focus {
 }
 
 .start-button {
-    background: #ccebd4;
-    color: #205535;
+    background: light-dark(#ccebd4, #244633);
+    color: light-dark(#205535, #b7edc7);
 }
 
 .start-button:hover {
-    background: #b0dfbb;
+    background: light-dark(#b0dfbb, #305c41);
 }
 
 .pause-button {
-    background: #ffd8e4;
-    color: #8c1d40;
+    background: light-dark(#ffd8e4, #573242);
+    color: light-dark(#8c1d40, #ffc4d8);
 }
 
 .pause-button:hover {
-    background: #efb8c8;
+    background: light-dark(#efb8c8, #6d4053);
 }
 
 .material-button.danger {
-    background: #ffdad6;
-    color: #ba1a1a;
+    background: light-dark(#ffdad6, #592e30);
+    color: light-dark(#ba1a1a, #ffb4ab);
 }
 
 .material-button.danger:hover {
-    background: #ffb4ab;
+    background: light-dark(#ffb4ab, #713b3d);
 }
 
 body {
     margin: 0;
     padding: 32px;
 
-    background: #f7f5fa;
-    color: #1d1b20;
+    background: light-dark(#f7f5fa, #141217);
+    color: light-dark(#1d1b20, #ebe6ef);
 
     font-family: Arial, sans-serif;
 }
@@ -134,7 +139,7 @@ body {
 }
 
 .timer-card {
-    background: white;
+    background: var(--surface);
     border-radius: 20px;
     padding: 24px;
     margin-bottom: 16px;
@@ -160,14 +165,14 @@ body {
     border: 0;
     border-radius: 50%;
     background: transparent;
-    color: #6750a4;
+    color: light-dark(#6750a4, #cfbcff);
     font-size: 22px;
     cursor: pointer;
 }
 
 .edit-name:hover,
 .edit-name:focus-visible {
-    background: #e8def8;
+    background: light-dark(#e8def8, #433650);
 }
 
 .timer-time {
@@ -183,7 +188,7 @@ body {
     margin-top: 6px;
     margin-bottom: 16px;
 
-    color: #79747e;
+    color: light-dark(#79747e, #c0b9c7);
     font-size: 12px;
 }
 
@@ -191,10 +196,74 @@ body {
     max-width: 900px;
     margin: 0 auto 24px;
 
-    display: flex;
+    display: grid;
+    gap: 12px;
+}
+
+.header-actions {
+    --switch-width: 72px;
+    display: grid;
+    grid-template-columns: 1fr var(--switch-width);
+    column-gap: 8px;
     align-items: center;
-    justify-content: space-between;
-    gap: 24px;
+}
+
+.theme-toggle {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    height: 36px;
+    text-align: center;
+    font: 22px/1 Arial, sans-serif;
+    color: light-dark(#4f378b, #e3d3ff);
+    cursor: pointer;
+}
+
+.theme-toggle input {
+    appearance: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border-radius: 999px;
+    background: light-dark(#e8def8, #433650);
+    cursor: inherit;
+}
+
+.theme-toggle input::before {
+    content: "";
+    position: absolute;
+    inset: 3px auto 3px 3px;
+    width: calc(50% - 6px);
+    border-radius: 50%;
+    background: light-dark(#6750a4, #cfbcff);
+}
+
+.theme-toggle input:checked::before {
+    left: calc(50% + 3px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .theme-toggle input::before {
+        transition: left 180ms ease;
+    }
+}
+
+.theme-toggle input:focus-visible {
+    outline: 2px solid light-dark(#6750a4, #cfbcff);
+    outline-offset: 3px;
+}
+
+.theme-toggle span {
+    position: relative;
+    pointer-events: none;
+}
+
+.theme-toggle input:not(:checked) + span,
+.theme-toggle input:checked ~ span:last-child {
+    color: light-dark(white, #30204c);
 }
 
 .app-header h1 {
@@ -208,7 +277,7 @@ body {
 .app-header p {
     margin: 4px 0 0;
 
-    color: #79747e;
+    color: light-dark(#79747e, #c0b9c7);
     font-size: 14px;
 }
 
@@ -221,6 +290,7 @@ body {
 }
 
 #total-time {
+    grid-column: 1 / -1;
     margin-top: 12px;
     text-align: right;
     font-variant-numeric: tabular-nums;
@@ -230,7 +300,8 @@ body {
     border: 0;
     border-radius: 20px;
     padding: 24px;
-    color: #1d1b20;
+    background: var(--surface);
+    color: light-dark(#1d1b20, #ebe6ef);
 }
 
 #time-editor::backdrop {
@@ -248,7 +319,7 @@ body {
     width: 100%;
     margin: 6px 0 18px;
     padding: 10px 12px;
-    border: 1px solid #79747e;
+    border: 1px solid light-dark(#79747e, #c0b9c7);
     border-radius: 8px;
     font: inherit;
     font-variant-numeric: tabular-nums;
@@ -274,10 +345,23 @@ body {
     }
 
     .app-header {
-        flex-direction: column;
-        align-items: stretch;
         gap: 16px;
         margin-bottom: 16px;
+    }
+
+    .header-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .theme-toggle,
+    #buttons {
+        grid-area: 1 / 1;
+    }
+
+    .theme-toggle {
+        width: var(--switch-width);
+        place-self: start end;
+        margin-top: 4px;
     }
 
     #buttons,
@@ -289,15 +373,16 @@ body {
 
     #buttons > :first-child {
         grid-column: 1 / -1;
-        background: #6750a4;
-        color: white;
+        margin-right: calc(var(--switch-width) + 8px);
+        background: light-dark(#6750a4, #cfbcff);
+        color: light-dark(white, #30204c);
     }
 
     #total-time {
         padding: 12px 16px;
         border-radius: 12px;
-        background: #e8def8;
-        color: #4f378b;
+        background: light-dark(#e8def8, #433650);
+        color: light-dark(#4f378b, #e3d3ff);
         text-align: left;
     }
 
@@ -345,7 +430,7 @@ body {
     .timer-card input {
         min-height: 44px;
         padding: 8px 12px;
-        border: 1px solid #79747e;
+        border: 1px solid light-dark(#79747e, #c0b9c7);
         border-radius: 8px;
     }
 

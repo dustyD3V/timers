@@ -4,7 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Timers</title>
-    <link rel="stylesheet" href="style.css?v=2">
+    <script>
+        const savedTheme = localStorage.getItem("timers-theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+            document.documentElement.style.colorScheme = savedTheme;
+        }
+    </script>
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -14,8 +20,13 @@
         <p>Manage your time</p>
     </div>
 
-    <div>
+    <div class="header-actions">
         <div id="buttons"></div>
+        <label class="theme-toggle" title="Dark mode">
+            <input id="dark-mode" type="checkbox" role="switch" aria-label="Dark mode">
+            <span aria-hidden="true">☀︎</span>
+            <span aria-hidden="true">☾</span>
+        </label>
         <p id="total-time" hidden>Total time <strong></strong></p>
     </div>
 </header>
@@ -33,7 +44,7 @@
     </form>
 </dialog>
 
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 
 </body>
 </html>

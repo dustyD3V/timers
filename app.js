@@ -1,3 +1,19 @@
+const themeSwitch = document.getElementById("dark-mode");
+const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+
+function syncThemeSwitch() {
+    const theme = document.documentElement.style.colorScheme;
+    themeSwitch.checked = theme ? theme === "dark" : systemTheme.matches;
+}
+
+syncThemeSwitch();
+systemTheme.addEventListener("change", syncThemeSwitch);
+themeSwitch.addEventListener("change", () => {
+    const theme = themeSwitch.checked ? "dark" : "light";
+    document.documentElement.style.colorScheme = theme;
+    localStorage.setItem("timers-theme", theme);
+});
+
 let timers = JSON.parse(localStorage.getItem("timers")) || [];
 let intervals = {}
 timers.forEach(timer => {
